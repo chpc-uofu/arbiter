@@ -252,7 +252,7 @@ def align_with_prom_limit(start: datetime, end: datetime, step: str) -> str:
     # before a short-lived workload started, so rate()/avg_over_time() return
     # no series. Keep at least two points for short lookbacks.
     if total_range_seconds < step_seconds * 2:
-        return f"{max(1, int(total_range_seconds // 2))}s"
+        return f"{max(1, int(total_range_seconds))}s"
 
     if total_range_seconds / step_seconds >= 400:
         return f"{int(total_range_seconds // 400)}s"
